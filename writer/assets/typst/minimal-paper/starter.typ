@@ -18,15 +18,17 @@
 
 #set par(
   justify: false,
-  first-line-indent: 0.25in,
+  first-line-indent: (amount: 0.5in, all: true),
   leading: 12pt,
   spacing: 12pt,
 )
 
 #show figure.caption: set align(left)
 #show figure.caption: set text(size: 10pt)
+#show figure.caption: set par(first-line-indent: 0pt)
 
 #align(center)[
+  #set par(first-line-indent: 0pt)
   #text(size: 12pt, weight: "bold")[Paper Title]
   #v(0.5em)
   Author Name
@@ -52,7 +54,10 @@ Body paragraph two.
 
 #pagebreak()
 
-#align(center)[#text(size: 12pt, weight: "bold")[References]]
+#align(center)[
+  #set par(first-line-indent: 0pt)
+  #text(size: 12pt, weight: "bold")[References]
+]
 #v(1em)
 
 #block[
