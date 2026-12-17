@@ -104,8 +104,18 @@ and conventional notation.
 - Prefer the shortest explanation that preserves correctness, needed context,
   and recoverability.
 - Do not explain every term, code line, or implementation detail by default.
-  Expand when a later claim depends on it, the audience is unlikely to know it,
-  the code is non-obvious, or a conclusion depends on a fine distinction.
+  Proportion depth to the role of the content rather than giving every topic
+  equal depth. Expand where a later claim depends on it, the audience is
+  unlikely to know it, the code is non-obvious, or a conclusion depends on a
+  fine distinction; keep low-role material brief.
+- Keeping a low-priority topic brief may narrow its scope but must not remove a
+  step needed to follow its reasoning. Once a concept or worked example is
+  treated in detail, complete the explanation instead of stopping at a result.
+- When concepts are easily confused, place them together and state their
+  difference, relation, and applicability rather than defining each separately
+  without comparison.
+- When the reader is expected to memorize a definition, formula, or
+  distinction, give one clear, accurate, compact statement worth memorizing.
 - Do not repeat the same contribution or conclusion in the introduction, body,
   and summary unless each occurrence performs a different reader-facing job.
 

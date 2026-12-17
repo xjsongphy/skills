@@ -42,5 +42,9 @@ with the document's inline marker. Do not add a chapter summary box, an
 end-of-document priority table, or a separate paragraph explaining why a point
 matters. Bold a key term at its first definition and do not bold whole sentences
 or paragraphs. Place a short example beside an abstract concept only when the
-source supplies it; do not import examples from general knowledge. Check the
-source for duplicated paragraphs and claims; render pages only for layout.
+source supplies it; do not import examples from general knowledge. When the
+material repeatedly relies on shared prerequisites, concepts to memorize, or
+easily confused terms, present them once before the sections that depend on
+them and state each confusable pair's difference, relation, and applicability.
+Check the source for duplicated paragraphs and claims; render pages only for
+layout.

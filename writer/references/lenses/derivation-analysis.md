@@ -15,6 +15,9 @@ format module governs Markdown, LaTeX, or Typst syntax.
    definition, lemma, approximation, identity, and conclusion.
 5. After the derivation, reconnect the result to the physical or algorithmic
    question, units, limiting cases, and evidence boundary.
+6. Apply the same no-skip rule to worked example and exercise solutions: show
+   each non-obvious intermediate step and why it is valid; skip only routine
+   arithmetic the reader can verify directly.
 
 Do not invent omitted proof steps or silently upgrade an intuitive argument to
 a theorem. If a source gives only a result or sketch, label the reconstruction

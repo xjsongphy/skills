@@ -11,6 +11,16 @@ Load the `writer` skill's `references/common/writing.md` module. Keep process
 notes and defensive source disclaimers out of the lecture notes; state source
 limitations only when they affect the explained concept.
 
+For derivation-heavy courses, also load the writer
+`references/lenses/derivation-analysis.md` lens. Worked examples and exercise
+solutions follow the same no-skip rule as derivations: keep each non-obvious
+intermediate step and explain why it holds.
+
+Organize the notes by the material's logical and conceptual relations, not by
+the slide order. Present shared prerequisites, memorized concepts, and easily
+confused terms once before the sections that rely on them, and compare
+confusable concepts by their differences, connections, and applicability.
+
 ## Overview
 
 Systematic process for cross-referencing recordings, PPTs, and existing notes to identify gaps and enhance lecture notes with narrative-first writing. Uses parallel subagents for efficiency.
@@ -38,6 +48,32 @@ Each source type has distinct role and limitations:
 
 **Existing notes — Baseline.** Provide current structure and coverage level to supplement, not replace.
 
+The teacher's actual classroom exposition is the authority for what the course
+covers. Slides are an outline, not the lecture: content the teacher explains in
+class but omits from the slides still belongs to the notes. Do not judge
+whether a topic is central solely because it appears, or does not appear, in
+the slides.
+
+## Scope of supplements
+
+Supplement material only to make the teacher's actual exposition intelligible.
+Permitted supplements:
+
+- necessary background explanation for understanding a taught concept;
+- omitted intermediate derivation steps;
+- logical bridges where the lecture jumps between connected points;
+- reorganization and re-explanation of taught content.
+
+Do not expand the course scope. If the teacher did not discuss limitations,
+alternatives, other applications, or related methods, do not add them for
+completeness; they add study burden and distract from what the course covers.
+A supplement serves understanding of existing material rather than introducing
+a new topic.
+
+When a derivation or slide detail cannot be reliably recovered from the
+recording, slides, and context, mark the reconstruction as explanatory and
+state the uncertainty instead of presenting it as the teacher's content.
+
 ## Core Pattern
 
 The enhancement process follows four phases:
@@ -58,7 +94,16 @@ Analyze records/week03.md:
 - Output: Structured summary with key formulas and implementation details
 ```
 
-**Why parallel?** Each source is independent. Processing concurrently saves time and prevents context overflow.
+**Why parallel?** Independent sources can be processed concurrently; this saves
+time and prevents context overflow.
+
+**Dependency rules.** Before dispatching, analyze the task dependencies:
+
+- Run tasks with ordering dependencies sequentially; do not put them in the
+  same parallel batch.
+- Partition parallel subagents so their scopes do not overlap; do not ask two
+  subagents to analyze the same source or produce the same report.
+- Pass the outputs of completed upstream tasks to downstream tasks as input.
 
 ### Phase 2: Gap Identification Matrix
 
@@ -151,6 +196,11 @@ Edit the lecture notes systematically by section:
 | Treating slides as complete content | Misses majority of lecture material | Slides provide *what* topics, recordings provide *how* they're explained |
 | Trusting transcription text blindly | ASR errors in technical terms | Cross-reference with slides; use recording for explanation, slides for precise formulas |
 | Expecting formulas to be spoken verbatim in recordings | Teachers gesture at slides, don't read every symbol | Extract keywords to identify which formulas are being discussed |
+| Adding limitations, alternatives, or applications the teacher never covered | Expands scope and distracts from what the course covers | Supplement only what is needed to understand the taught material |
+| Ordering sections by slide order | Fragments the conceptual argument | Organize by logical and conceptual relations |
+| Dispatching dependent or overlapping subagents in parallel | Duplicate work, inconsistent results, or unmet prerequisites | Analyze dependencies first; parallelize only disjoint independent scopes |
+| Presenting an inferred derivation as the teacher's content | Misattributes the reconstruction | Mark the reconstruction as explanatory and state the uncertainty |
+| Skipping intermediate steps in derivations or worked examples | Reader cannot follow or reproduce the reasoning | Keep non-obvious steps and explain why they hold |
 
 ## Real-World Impact
 
@@ -171,5 +221,9 @@ After: Enhanced notes with full derivations, physical intuition, and practical i
 - Assuming slide content is the complete lecture — slides are outlines, not full content
 - Copying transcription text into notes without cross-referencing slides for accuracy
 - Expecting every formula to be read aloud in the recording — extract keywords instead
+- About to add a limitation, alternative, or application the teacher never mentioned
+- Organizing a section by slide order rather than conceptual dependency
+- Dispatching dependent or overlapping subagents concurrently
+- Presenting an inferred step as the teacher's own content
 
 **All of these mean:** Stop, re-read the skill, and follow the correct approach.
