@@ -16,12 +16,18 @@
   lang: "en",
 )
 
+// Keep line spacing (leading) and paragraph spacing (spacing) equal.
+// Changing one without the other makes the page rhythm look uneven.
 #set par(
   justify: false,
   first-line-indent: (amount: 0.5in, all: true),
   leading: 12pt,
   spacing: 12pt,
 )
+
+// If headings are added, keep the space above and below each heading equal,
+// and use the same value at every heading level.
+#show heading: set block(above: 12pt, below: 12pt)
 
 #show figure.caption: set align(left)
 #show figure.caption: set text(size: 10pt)

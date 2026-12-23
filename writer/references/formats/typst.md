@@ -88,7 +88,10 @@ Keep reusable style in scoped `#set`/`#show` rules and reusable components in
 The prose and academic-table defaults below describe long-form documents.
 For teaching slides, let the slide theme and
 `../format-integrations/teaching-slides-typst.md` own frame geometry, headings,
-paragraph indentation and table styling; do not apply book-layout overrides.
+paragraph indentation and table styling. For a general presentation deck, let
+`../format-integrations/presentation-typst.md` own canvas, projection type
+scale, alignment, and render review. Do not apply book-layout overrides to
+either.
 
 Put page, paragraph, and heading policy in one document-level `#set`/`#show`
 cluster. Do not insert blank lines, `#v(...)`, or per-chapter spacing to fake
@@ -114,9 +117,44 @@ first-line indent off for outlines, bibliographies, lists, and tables. In Chines
 lecture notes, indent unordered list markers and their items together by `2em`
 using `#set list(indent: 2em)`, with continuation lines aligned to item text;
 do not add a separate paragraph first-line indent inside list items. Headings must not inherit
-the body indent. For CJK documents, set `lang` and a font list that actually
-provides the needed weights; Songti SC has no usable bold, so map `#show strong`
-to PingFang SC or another sans.
+the body indent. For CJK documents, set `lang` and check the installed font
+weights with `typst fonts --variants`. If the chosen face lacks a usable bold
+variant, map `#show strong` to PingFang SC or another available CJK family
+with the needed weight, and inspect the rendered glyphs.
+
+## Outline (table of contents) spacing
+
+In a Chinese long-form document, the contents page should read at the body's
+vertical rhythm, not at a compact scale of its own. Typst's single-line
+outline entries are much tighter than body text: at an 11.5pt body with
+10.3pt contents entries, the default entry step is about 12pt against the
+body's roughly 23pt line advance. Control the gap with level-specific
+`outline.entry` blocks:
+
+```typst
+#show outline: set par(leading: 0.72em, spacing: 0.6em, first-line-indent: 0em)
+#show outline.entry: set text(size: 10.3pt)
+#show outline.entry.where(level: 2): it => block(above: 0pt, below: 10.5pt, it)
+#show outline.entry.where(level: 1): it => block(
+  above: 16pt, below: 10.5pt, sticky: true, it,
+)
+```
+
+Outline entries are blocks, so the gap between entries comes from
+`block(above, below)`, not from `#show outline: set par(...)`: `leading` and
+`spacing` do not change the distance between single-line entries. `leading`
+only sets a wrapped entry's internal line step; keep it below the inter-entry
+step (0.72em here) so a wrapped title still reads as one entry.
+
+The values above give about 17.7pt between every pair of entries and 24.9pt
+before a chapter title. Put the entry gap on `below` with `above: 0pt`; use
+the same `below` on level 1 so a chapter title sits at the same step from its
+first subsection, and let only the larger level-1 `above` distinguish the
+chapter break. A 40-page handout with about 35 entries fits one A4 page at
+these values. Scale them to the entry count and available height; if a
+contents page already fits on one page, tighten the step rather than spilling
+a few entries onto a second page. Render the contents page beside a body page
+and compare the entry step with the body line advance.
 
 ## Math syntax
 
@@ -134,6 +172,13 @@ $ mat(1, 0; 0, 1) $
 Use Typst symbols and functions in math mode; do not assume every LaTeX macro
 has a direct name. Define symbols in surrounding prose before presenting a
 formula when the document type requires it.
+
+Use inline `$...$` for short symbols and compact expressions. Put wide
+equations, stacked fractions, exponent chains, and multi-term derivations in
+display math (`$ ... $` with spaces) so they do not stretch body lines or
+collide with adjacent table rows. In table cells, stacked fractions and
+superscripts require vertical padding; prefer linear notation when a cell
+fraction does not need stacked layout.
 
 ## Figures, tables, and references
 
@@ -174,6 +219,26 @@ and bottom rules (booktabs style, no vertical rules), `table.header` for the
 header row, and a fixed number of decimal places in each numeric column so
 values stay comparable. Keep table width appropriate to content. Put units in
 the column header (`T (°C)`, `$V_"D0"$ / V`), not in every cell.
+
+Center tables inside the text block, and align cell contents both horizontally
+and vertically. Increase cell inset enough for the tallest cell content;
+fractions with superscripts need more vertical inset than plain numerals, or
+row content collides with the next row. Start from values such as:
+
+```typst
+#align(center, table(
+  columns: (auto, 1fr),
+  align: center + horizon,
+  inset: (x: 12pt, y: 12pt),
+  table.header([符号], [含义]),
+  [$\alpha$], [比例常数],
+))
+```
+
+Adjust the inset after rendering; do not compress the table against a margin
+or leave a table flush left because a global show rule does not center it. Give
+display math, tables, and figures explicit space above and below so they read
+as separate structural units.
 
 Build multi-panel figures as a `grid` of panels inside one `#figure` with a
 shared caption; label each panel `(a)`, `(b)` in its top-left corner or
@@ -382,6 +447,11 @@ bottom-centre page
 numbers, and left-aligned 10 pt figure captions. The starter also shows a
 numbered reference block ordered by first citation.
 
+Keep `leading` and `spacing` equal (12 pt in the starter) so line spacing and
+paragraph spacing match. Keep heading space above and below equal at every
+heading level (the starter uses
+`#show heading: set block(above: 12pt, below: 12pt)`); unequal values
+make section transitions look uneven.
 The numbered reference block is intentional for this starter: entries are
 ordered by first citation. Keep that form when using the starter. If a target
 requires APA author-year citations, use a separate APA variant rather than

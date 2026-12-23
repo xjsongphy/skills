@@ -114,5 +114,21 @@ build workflow, then inspect the actual output. Check page breaks (chapter-like
 titles start a page when the format requires it), first-line indent after
 headings, heading gaps, orphaned headings, overflow, font fallback,
 math, tables, figures, captions, cross-references, citation resolution, and
-image readability. Correct the source and rerender until the observed artifact
-matches the requested template and no material layout defect remains.
+image readability.
+
+For formulas and tables, confirm that wide or tall expressions use display
+math, tables are centered within the text measure, and cell padding and row
+height keep fractions, superscripts, and multi-line entries clear of rules and
+neighboring rows. Check that no text sits flush against a table or page edge
+and that display formulas, tables, and figures have visible space above and
+below. Inspect generated figures at final size: labels use a consistent CJK
+typeface, do not overlap or clip, and captions follow the template's caption
+font and size. When a defect appears on one page, search the whole document for
+the same pattern and fix every instance rather than patching only the reported
+block.
+
+For a slide deck, additionally verify frame order, shared
+anchors, projection-scale type, and caption/footer size against
+`../format-integrations/presentation-typst.md`. Correct the source and rerender
+until the observed artifact matches the requested template and no material
+layout defect remains.

@@ -33,9 +33,9 @@ pagebreak on level 1, visible above/below on sections and subsections, and skip
 the printed `0` when `it.numbering == none` (preface, contents, bibliography).
 Keep `#set par(first-line-indent: (amount: 2em, all: true))` for Chinese body
 text. Disable paragraph first-line indent on outline, bibliography, and lists;
-apply the unordered-list marker indent in `formats/typst.md`. Inside
-`figure.where(kind: "frame")` use `all: false` so the knot title line stays
-flush.
+apply the unordered-list marker indent and the outline entry spacing in
+`formats/typst.md`. Inside `figure.where(kind: "frame")` use `all: false` so
+the knot title line stays flush.
 
 For a Chinese textbook, separate ordinary figure captions from Scholia's
 formal blocks. `frame-it` implements a definition/theorem/example as a
@@ -134,6 +134,7 @@ this layout. The package's A4 page and marginalia defaults remain in effect.
   justify: true,
 )
 #show outline: set par(first-line-indent: 0em)
+// 目录条目间距：套用 formats/typst.md 的 Outline spacing，用 block 控制条目间距
 #show bibliography: set par(first-line-indent: 0em)
 #set list(indent: 2em)
 #show list: set par(first-line-indent: 0em)

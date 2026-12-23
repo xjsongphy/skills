@@ -10,6 +10,8 @@ revision. Do not apply those sections to a brief chat answer or local lookup.
 
 - Write for the reader's understanding, not to document the agent's research process.
 - Start with the subject, mechanism, evidence, or consequence. Remove meta-commentary about what was searched, what the writer intends to do, or what the writer will avoid.
+- When revising after review, change the explanation where the concept is taught. Do not append a separate box, FAQ, or paragraph that answers the latest question, and do not narrate what was cut or tell the reader what not to memorize. State what the text now says.
+- Use running prose connectives for reasoning. Reserve arrows for diagrams and mathematical mappings; do not use arrows as shorthand for logical steps in prose.
 - Do not emit defensive process disclaimers. If a source limitation changes the interpretation, state the concrete limitation at the point where it matters; do not repeat it as a drafting explanation.
 - Prefer positive, evidence-bearing sentences over negation-based assurances. State what the source establishes, what the excerpt illustrates, and where the boundary lies.
 - When restating a lecture, source, or meeting, state the claim itself rather than narrating the act of emphasis (“老师强调”, “要记住的是”, “老师把它概括为”, “在课程概括中”). Keep attribution only where it changes the claim's status, such as a contested reading or a named commentator.
@@ -288,6 +290,19 @@ discussion” paragraph.
 **Good:** state why each selected visual is needed, place it near the relevant
 argument, and give its decisive reading immediately afterward.
 
+### Formula and table presentation
+
+- Use inline mathematics only for short symbols, simple subscripts, or compact
+  relations that do not increase the line height. Wide equations, stacked
+  fractions, multi-term chains, and expressions with several superscripts use
+  display mathematics.
+- Center tables within the text measure unless a template specifies otherwise.
+  Give cells enough padding and row height that fractions, superscripts,
+  subscripts, and multi-line entries do not touch rules or neighboring rows.
+  Text must not sit flush against table or page edges.
+- Keep clear vertical space around display formulas, tables, and figures; they
+  are separate structural units, not ordinary paragraph text.
+
 ## Progressive technical depth
 
 Use this conditional sequence when a survey, paper explanation, or technical
@@ -348,13 +363,14 @@ document prose gate.
 
 Before returning a document, search for and remove sentences whose only purpose
 is to justify the writing process, source-search process, or avoidance of
-hallucination. Delete a paragraph-final sentence that restates the paragraph
-without adding a fact, limitation, or next step. Scan for contrastive
-constructions and quotation marks wrapping paraphrases; retain them only when
-they resolve a real ambiguity or carry reader-facing information. Apply the
-keep-vs-cut test to every retained contrast. Remove denials of mechanisms the
-document never establishes, and replace partial re-enumerations of structures
-defined elsewhere with a link.
+hallucination. Delete sentences that explain what was removed, what the reader
+need not memorize, or why the text was changed. Delete a paragraph-final
+sentence that restates the paragraph without adding a fact, limitation, or next
+step. Scan for contrastive constructions and quotation marks wrapping
+paraphrases; retain them only when they resolve a real ambiguity or carry
+reader-facing information. Apply the keep-vs-cut test to every retained
+contrast. Remove denials of mechanisms the document never establishes, and
+replace partial re-enumerations of structures defined elsewhere with a link.
 
 ## API reference entries
 

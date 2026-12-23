@@ -51,8 +51,9 @@ choosing a file to edit.
 7. Resolve exactly one format according to `Format resolution` below. Load a
    format integration only for a real type-format or package interaction that
    cannot be expressed cleanly in the type and format modules. The initial
-   exception integrations are `scholia-typst`, `textbook-latex`, and
-   `teaching-slides-typst` under `references/format-integrations/`.
+   exception integrations are `scholia-typst`, `textbook-latex`,
+   `teaching-slides-typst`, and `presentation-typst` under
+   `references/format-integrations/`.
 8. Load `references/common/writing.md` for every reader-facing output.
    Add `common/evidence-and-citations.md` when claims depend on research,
    measurements, code, or other sources; that module owns the shared ledger.
@@ -91,6 +92,7 @@ silently composing a large bundle.
 | Typst source | `formats/typst.md` |
 | Scholia + Typst interaction | `format-integrations/scholia-typst.md` |
 | Typst teaching slides and reusable classroom preset | `format-integrations/teaching-slides-typst.md` |
+| General Typst presentation: canvas, projection scale, grid, theme, render review | `format-integrations/presentation-typst.md` |
 | LaTeX textbook interaction | `format-integrations/textbook-latex.md` |
 | Document gates | `checks/document.md` (run the applicable sections) |
 | Source-grounded review | `reviewers/source-reviewer.md` |
@@ -118,6 +120,9 @@ silently composing a large bundle.
 - **Programming exercise teaching deck**: teaching-slides + Typst +
   teaching-slides-typst; add source evidence as needed and keep full questions
   outside slides by default. This is not a textbook + Scholia composition.
+- **General Typst talk deck**: the primary type that owns the content + Typst +
+  presentation-typst. Do not add teaching-slides-typst unless the deck is a
+  classroom exercise deck.
 - **Explicit native PPTX teaching deck**: teaching-slides + the available
   presentation skill as format owner; preserve the requested native output.
 
@@ -179,6 +184,12 @@ Typst + PDF when no format or conflicting reference is specified;
 load `format-integrations/teaching-slides-typst.md`. Use an actual supplied
 reference before the bundled classroom preset. Explicit native PPTX / Google
 Slides remains native via the presentation skill, not a silently substituted PDF.
+
+For a non-classroom presentation deck authored in Typst, load
+`format-integrations/presentation-typst.md` for canvas, projection
+typography, theme composition, and render review; the chosen primary type
+still owns content. Keep `teaching-slides-typst.md` for classroom exercise
+decks only.
 
 For a new Chinese course handout, lecture note, or textbook in Typst, default
 to `@preview/scholia:0.1.0` and load `format-integrations/scholia-typst.md`

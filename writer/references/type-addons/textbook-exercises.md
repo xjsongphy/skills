@@ -17,6 +17,11 @@ needed.
 - Keep question, hint, solution, and final answer semantically distinct. Do not
   repeat the full question in an answer appendix unless the chosen format or
   template requires it.
+- When questions and solutions are interleaved, give the question a distinct
+  visual block and place the solution outside it under its own label, with a
+  clear gap before the next question. Keep a question with its solution on the
+  same page unless the pair exceeds one page; do not leave a solution label
+  orphaned at a page foot.
 - Keep a consistent hierarchy for exercises, subquestions, hints, solutions,
   and optional extension problems.
 

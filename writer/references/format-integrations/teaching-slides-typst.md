@@ -2,7 +2,10 @@
 
 Load with `../types/teaching-slides.md` and `../formats/typst.md` for Typst
 classroom decks. This integration owns slide-theme interaction and the reusable
-classroom preset, not lesson prose or algorithm verification.
+classroom preset, not lesson prose or algorithm verification. General deck
+canvas, projection scale, and theme-composition rules live in
+`presentation-typst.md`; this file owns the classroom preset and its
+code/table interaction.
 
 ## Select and reuse a template
 
