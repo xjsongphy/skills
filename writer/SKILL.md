@@ -107,7 +107,9 @@ silently composing a large bundle.
   is needed.
 - **GPU-kernel paper/repository explanation**: explanation + paper + repository
   + gpu-kernel + mechanism-analysis + chosen format.
-- **Ordinary Typst report**: report + Typst. Do not load `scholia-typst`.
+- **Ordinary Typst report or short paper**: report (or the requested primary type) + Typst.
+  For a new document without a prescribed template, use the simple-paper starter
+  in `formats/typst.md`. Do not load `scholia-typst` unless needed.
 - **Experiment report**: report + report-experiment; default to LaTeX when no
   existing or explicit format is supplied, then add evidence and rendered
   checks when applicable.
