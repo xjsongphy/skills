@@ -340,6 +340,23 @@ parameters; confirm the box wraps without clipping, the two parameter columns
 stay aligned, and the color, italic annotation, and inline-code background all
 survive on continuation lines.
 
+## Simple paper and report starter
+
+For a new short Typst report, course paper, or essay without a prescribed
+format, start from `assets/typst/simple-paper/starter.typ`. It is a portable,
+single-file adaptation of [SimplePaper](https://github.com/jinhao-huang/SimplePaper)
+(MIT), with A4, Chinese and Latin font fallbacks, numbered headings, page
+numbers, optional abstract and keywords, and native figure and reference
+examples. Copy the starter into the project and replace the sample metadata and
+body. Use a real `refs.bib` with `#bibliography` and `@key` when sources are
+needed. Remove example material and equation numbering if unnecessary. Check
+installed fonts and compile the actual document.
+
+Use Scholia for textbook or lecture-note layouts and formal theorem-heavy
+material when its features are useful. Honor an existing project template or
+explicit venue requirements first. The older English Letter preset remains
+available for requests that match it.
+
 ## Minimal paper / essay starter
 
 For short course papers and argumentative essays that need a clean
