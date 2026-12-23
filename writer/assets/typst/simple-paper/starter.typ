@@ -47,6 +47,25 @@
 #show figure.caption: set par(first-line-indent: 0pt)
 #show bibliography: set par(first-line-indent: 0pt)
 
+// Horizontal rules only. Each row must have the same number of cells as header.
+#let paper-table(header, rows, columns: auto) = {
+  let n = header.len()
+  assert(n > 0 and rows.len() > 0, message: "表格需要表头和至少一行数据")
+  assert(rows.all(row => row.len() == n), message: "每行列数须与表头一致")
+  let cols = if columns == auto { (1fr,) * n } else { columns }
+  table(
+    columns: cols,
+    stroke: none,
+    inset: (x: 8pt, y: 5pt),
+    table.hline(y: 0, stroke: 1.2pt),
+    table.hline(y: 1, stroke: 0.5pt),
+    ..range(2, rows.len() + 1).map(y => table.hline(y: y, stroke: 0.5pt)),
+    table.hline(y: rows.len() + 1, stroke: 1.2pt),
+    table.header(..header),
+    ..rows.flatten(),
+  )
+}
+
 #align(center)[
   #set par(first-line-indent: 0pt)
   #text(size: 18pt, weight: "bold")[#title]
@@ -79,6 +98,20 @@ $ E = 1/2 m v^2 $ <eq:energy>
 
 // Add a figure file before uncommenting.
 // #figure(image("figure.png", width: 75%), caption: [图示说明。]) <fig:example>
+
+// Example table. Replace or remove it as needed.
+#figure(
+  paper-table(
+    ([量], [数值], [单位]),
+    (
+      ([质量], [2], [kg]),
+      ([速率], [3], [m/s]),
+    ),
+    columns: (1fr, 1fr, 1fr),
+  ),
+  kind: table,
+  caption: [示例数据。],
+) <tab:example>
 
 = 结论
 
