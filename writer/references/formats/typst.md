@@ -357,6 +357,20 @@ material when its features are useful. Honor an existing project template or
 explicit venue requirements first. The older English Letter preset remains
 available for requests that match it.
 
+The simple-paper starter defines `paper-table(header, rows, columns: auto)`.
+Pass a header array and an array of equally sized row arrays. Its top and
+bottom rules are 1.2pt, and all interior horizontal rules are 0.5pt, with no
+vertical rules. Wrap it in a `figure` of kind `table` for a caption and
+cross-reference. Set `columns` to control relative widths when needed.
+
+```typst
+#figure(
+  paper-table(([量], [数值]), (([质量], [2 kg]), ([速率], [3 m/s]))),
+  kind: table,
+  caption: [示例数据。],
+) <tab:data>
+```
+
 ## Minimal paper / essay starter
 
 For short course papers and argumentative essays that need a clean
